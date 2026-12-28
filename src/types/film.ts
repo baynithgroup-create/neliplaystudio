@@ -1,5 +1,6 @@
 export type RoutePath =
   | '/'
+  | '/studio'
   | '/pricing'
   | '/privacy'
   | '/refund-policy'
@@ -39,6 +40,74 @@ export interface Film {
   cast: string[];
   festivalSelection?: string;
   isFlagship?: boolean;
+}
+
+export interface StudioSubmission {
+  id: string;
+  title: string;
+  director: string;
+  year: number;
+  runtimeMinutes: number;
+  genre: string;
+  country: string;
+  language: string;
+  aspectRatio: string;
+  rentalPrice: number;
+  buyPrice: number;
+  bundlePrice: number;
+  synopsis: string;
+  trailerUrl?: string;
+  deliveryUrl?: string;
+  status: 'Draft (Local Preview)' | 'Submitted for Review';
+  submittedAt: string;
+}
+
+export interface WireTransferDetails {
+  accountHolder: string;
+  bankName: string;
+  bankCountry: string;
+  accountNumber: string;
+  swiftCode: string;
+  routingCode: string;
+  currency: 'USD' | 'EUR' | 'GBP' | 'TZS';
+  bankAddress: string;
+  updatedAt?: string;
+}
+
+export interface CreatorProfile {
+  uid: string;
+  name: string;
+  email: string;
+  avatarUrl: string;
+  provider: 'google';
+}
+
+export interface FirestoreSubmission {
+  id: string;
+  ownerId: string;
+  title: string;
+  director: string;
+  cast?: string;
+  genre: string;
+  language: string;
+  country?: string;
+  year: number;
+  runtimeMinutes: number;
+  synopsis: string;
+  rentalPriceUsd: number;
+  buyPriceUsd: number;
+  rentalPriceTzs?: number;
+  buyPriceTzs?: number;
+  creatorSharePct: number;
+  posterFileName?: string;
+  keyArtFileName?: string;
+  masterFileName?: string;
+  subtitleFileName?: string;
+  trailerUrl?: string;
+  syndicationPlatforms: string[];
+  rightsConfirmed: boolean;
+  status: 'draft' | 'in_review';
+  createdAtLabel: string;
 }
 
 export interface PricingTier {

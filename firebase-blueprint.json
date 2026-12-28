@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "StudioProfile": {
+      "title": "StudioProfile",
+      "description": "Authenticated filmmaker studio account profile",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studioName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "studioName", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "WireTransferProfile": {
+      "title": "WireTransferProfile",
+      "description": "Private creator bank wire transfer payout destination (strictly owner-isolated)",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "accountHolder": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "bankName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "bankCountry": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "accountNumber": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "swiftCode": { "type": "string", "minLength": 8, "maxLength": 11, "pattern": "^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$" },
+        "routingCode": { "type": "string", "maxLength": 40 },
+        "branch": { "type": "string", "maxLength": 200 },
+        "currency": { "type": "string", "enum": ["USD", "EUR", "GBP", "TZS"] },
+        "verified": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "accountHolder", "bankName", "bankCountry", "accountNumber", "swiftCode", "currency", "updatedAt"]
+    },
+    "FilmSubmission": {
+      "title": "FilmSubmission",
+      "description": "Creator film publishing submission with pricing, assets, and syndication platforms",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "director": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "cast": { "type": "string", "maxLength": 300 },
+        "genre": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "language": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "country": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "year": { "type": "number" },
+        "runtimeMinutes": { "type": "number" },
+        "synopsis": { "type": "string", "minLength": 10, "maxLength": 1600 },
+        "rentalPriceUsd": { "type": "number" },
+        "buyPriceUsd": { "type": "number" },
+        "rentalPriceTzs": { "type": "number" },
+        "buyPriceTzs": { "type": "number" },
+        "creatorSharePct": { "type": "number" },
+        "posterFileName": { "type": "string", "maxLength": 200 },
+        "keyArtFileName": { "type": "string", "maxLength": 200 },
+        "masterFileName": { "type": "string", "maxLength": 200 },
+        "subtitleFileName": { "type": "string", "maxLength": 200 },
+        "trailerUrl": { "type": "string", "maxLength": 500 },
+        "syndicationPlatforms": { "type": "array", "maxItems": 10 },
+        "rightsConfirmed": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "in_review", "published"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "director",
+        "genre",
+        "language",
+        "year",
+        "runtimeMinutes",
+        "synopsis",
+        "rentalPriceUsd",
+        "buyPriceUsd",
+        "creatorSharePct",
+        "syndicationPlatforms",
+        "rightsConfirmed",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PayoutRequest": {
+      "title": "PayoutRequest",
+      "description": "Creator wire transfer withdrawal request",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reference": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "amountUsd": { "type": "number" },
+        "destinationBank": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "accountLast4": { "type": "string", "minLength": 1, "maxLength": 10 },
+        "status": { "type": "string", "enum": ["requested", "processing", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "reference", "amountUsd", "destinationBank", "accountLast4", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/studios/{userId}": {
+      "schema": { "$ref": "#/entities/StudioProfile" },
+      "description": "Private creator studio profile document keyed by Auth UID"
+    },
+    "/studios/{userId}/private/wireTransfer": {
+      "schema": { "$ref": "#/entities/WireTransferProfile" },
+      "description": "Isolated private bank wire transfer payout record"
+    },
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/FilmSubmission" },
+      "description": "Filmmaker movie submissions and syndication requests"
+    },
+    "/payoutRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/PayoutRequest" },
+      "description": "Creator payout withdrawal requests"
+    }
+  }
+}

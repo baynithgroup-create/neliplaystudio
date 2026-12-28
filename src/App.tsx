@@ -1,17 +1,21 @@
 import { useCallback, useEffect, useState } from 'react';
+import { AuthModal } from './components/AuthModal';
 import { CheckoutModal } from './components/CheckoutModal';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { TrailerModal } from './components/TrailerModal';
+import { useAuth } from './contexts/AuthContext';
 import { FLAGSHIP_FILM } from './data/films';
 import { PRIVACY_DOCUMENT, REFUND_DOCUMENT, TERMS_DOCUMENT } from './data/legal';
 import { HomePage } from './pages/HomePage';
 import { LegalPage } from './pages/LegalPage';
 import { PricingPage } from './pages/PricingPage';
+import { StudioPage } from './pages/StudioPage';
 import type { Film, PricingTier, RoutePath } from './types/film';
 
 const VALID_ROUTES: RoutePath[] = [
   '/',
+  '/studio',
   '/pricing',
   '/privacy',
   '/refund-policy',
@@ -28,12 +32,14 @@ function resolveRouteFromLocation(): RoutePath {
 }
 
 export default function App() {
+  const { user } = useAuth();
   const [currentRoute, setCurrentRoute] = useState<RoutePath>(() =>
     resolveRouteFromLocation()
   );
   const [trailerFilm, setTrailerFilm] = useState<Film | null>(null);
   const [selectedFilm, setSelectedFilm] = useState<Film>(FLAGSHIP_FILM);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
   const [selectedTierId, setSelectedTierId] =
     useState<PricingTier['id']>('ownership');
 
@@ -63,8 +69,21 @@ export default function App() {
     []
   );
 
+  const handleStudioEntry = useCallback(
+    (route: RoutePath) => {
+      if (route === '/studio' && !user) {
+        setAuthModalOpen(true);
+        return;
+      }
+      navigate(route);
+    },
+    [navigate, user]
+  );
+
   const renderPage = () => {
     switch (currentRoute) {
+      case '/studio':
+        return <StudioPage onOpenAuthModal={() => setAuthModalOpen(true)} />;
       case '/pricing':
         return (
           <PricingPage
@@ -86,23 +105,30 @@ export default function App() {
           <HomePage
             onWatchTrailer={(film) => setTrailerFilm(film)}
             onBuyOrRent={(film) => handleOpenCheckout(film, 'ownership')}
-            onNavigate={navigate}
+            onNavigate={handleStudioEntry}
           />
         );
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#0A0A0B] text-[#F2EFE9] flex flex-col">
+    <div className="min-h-screen bg-[#0B0B0D] text-[#F4F4F5] flex flex-col">
       <Navbar
         currentRoute={currentRoute}
         onNavigate={navigate}
-        onPrimaryAction={() => handleOpenCheckout(selectedFilm, 'ownership')}
+        onOpenAuthModal={() => setAuthModalOpen(true)}
+        onSelectFilm={(film) => setTrailerFilm(film)}
       />
 
       <main className="flex-1">{renderPage()}</main>
 
       <Footer onNavigate={navigate} />
+
+      <AuthModal
+        open={authModalOpen}
+        onClose={() => setAuthModalOpen(false)}
+        onSuccess={() => navigate('/studio')}
+      />
 
       <TrailerModal
         film={trailerFilm}

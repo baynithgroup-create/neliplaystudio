@@ -1,13 +1,23 @@
 import type { LegalDocument } from '../types/film';
-import { STUDIO_CONTACT_EMAIL, STUDIO_NAME } from './films';
+import {
+  LEGAL_BUSINESS_NAME,
+  REGISTRATION_NUMBER,
+  STUDIO_ADDRESS,
+  STUDIO_CONTACT_EMAIL,
+  STUDIO_NAME,
+  STUDIO_PHONE,
+  STUDIO_PO_BOX,
+} from './films';
+
+const ENTITY_LINE = `${STUDIO_NAME}, operated by ${LEGAL_BUSINESS_NAME} (BRELA Business Registration No. ${REGISTRATION_NUMBER}, Tanzania)`;
 
 export const PRIVACY_DOCUMENT: LegalDocument = {
   route: '/privacy',
   kicker: 'Legal Documentation',
   title: 'Privacy Policy',
-  effectiveDate: 'January 1, 2026',
+  effectiveDate: 'September 3, 2026',
   lastUpdated: 'December 28, 2026',
-  intro: `This Privacy Policy explains how ${STUDIO_NAME} (“we,” “our,” or “us”) collects, uses, stores, and protects personal information when you browse our website, preview trailers, or purchase and rent digital films worldwide.`,
+  intro: `This Privacy Policy explains how ${ENTITY_LINE} (“we,” “our,” or “us”) collects, uses, stores, and protects personal information when you browse our website, preview trailers, or purchase and rent digital films worldwide.`,
   sections: [
     {
       id: 'data-we-collect',
@@ -19,7 +29,7 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
         'Account & Contact Details: Your email address and optional display name when you complete a purchase, request a screening link, or contact customer support.',
         'Transaction Metadata: Order reference ID, film title purchased or rented, license tier, purchase currency, country for tax compliance, and timestamp. We never collect or store full credit card numbers or banking credentials.',
         'Playback & Device Signals: Basic technical details such as browser type, operating system, screen resolution, and playback error logs used to verify streaming quality and prevent unauthorized sharing.',
-        'Support Correspondence: Messages and attachments you send to us at ' + STUDIO_CONTACT_EMAIL + '.',
+        `Support Correspondence: Messages and attachments you send to us at ${STUDIO_CONTACT_EMAIL}.`,
       ],
     },
     {
@@ -40,12 +50,12 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
       id: 'payment-processing',
       heading: '3. Payment Processing & Third Parties',
       paragraphs: [
-        `Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries related to billing, invoices, and handles returns.`,
+        'Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries related to billing, invoices, and handles returns.',
         'When you click “Proceed to Checkout,” Paddle collects payment details, billing address, and tax residency information directly under Paddle’s own Privacy Policy and PCI-DSS Level 1 security standards. Paddle shares only non-sensitive order fulfillment data with us (such as your email address, purchased product ID, and payment status) so we can grant immediate digital access.',
       ],
       callout: {
         title: 'Merchant of Record Notice',
-        body: 'Paddle acts as the authorized online reseller and payment processor for Marlow Pictures. Your bank or card statement will reflect Paddle as the billing entity, and your card data never passes through our servers.',
+        body: `Paddle acts as the authorized online reseller and payment processor for ${STUDIO_NAME} (${LEGAL_BUSINESS_NAME}, Reg. No. ${REGISTRATION_NUMBER}). Your card statement reflects Paddle as the billing entity, and payment credentials never pass through our servers.`,
       },
       bullets: [
         'Content Delivery & Video Hosting: Encrypted CDN providers serving trailer streams, master film files, and subtitle tracks.',
@@ -73,7 +83,7 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
       id: 'user-rights',
       heading: '6. User Rights',
       paragraphs: [
-        'Depending on your location (including under the GDPR, UK GDPR, and CCPA/CPRA), you may exercise the following rights regarding your personal information:',
+        'Depending on your location (including under the GDPR, UK GDPR, Tanzania Personal Data Protection Act, and CCPA/CPRA), you may exercise the following rights regarding your personal information:',
       ],
       bullets: [
         'Right of Access: Request a copy of the personal data we hold about you.',
@@ -85,9 +95,10 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
     },
     {
       id: 'contact',
-      heading: '7. Contact Information',
+      heading: '7. Registered Business & Contact Information',
       paragraphs: [
-        `To submit a privacy request, ask questions about this policy, or reach our data protection contact, email us at ${STUDIO_CONTACT_EMAIL}. We aim to acknowledge every request within 2 business days and resolve verified requests within 30 days.`,
+        `${STUDIO_NAME} is operated by ${LEGAL_BUSINESS_NAME}, duly registered under The Business Names Act (Cap 213) of the United Republic of Tanzania with BRELA Registration No. ${REGISTRATION_NUMBER}.`,
+        `Principal Place of Business: ${STUDIO_ADDRESS} (${STUDIO_PO_BOX}). Email: ${STUDIO_CONTACT_EMAIL} · Phone: ${STUDIO_PHONE}. We aim to acknowledge every privacy request within 2 business days and resolve verified requests within 30 days.`,
       ],
     },
   ],
@@ -97,9 +108,9 @@ export const REFUND_DOCUMENT: LegalDocument = {
   route: '/refund-policy',
   kicker: 'Consumer Protection',
   title: 'Refund Policy',
-  effectiveDate: 'January 1, 2026',
+  effectiveDate: 'September 3, 2026',
   lastUpdated: 'December 28, 2026',
-  intro: `At ${STUDIO_NAME}, we want every screening experience to meet theatrical standards. Because digital films and downloadable bundles are delivered electronically, this policy outlines fair, transparent eligibility rules tailored for direct digital goods and Merchant of Record purchases.`,
+  intro: `At ${ENTITY_LINE}, we want every screening experience to meet theatrical standards. Because digital films and downloadable bundles are delivered electronically, this policy outlines fair, transparent eligibility rules tailored for direct digital goods and Merchant of Record purchases.`,
   sections: [
     {
       id: 'eligibility',
@@ -134,7 +145,7 @@ export const REFUND_DOCUMENT: LegalDocument = {
         'You may request a refund using either of the two convenient channels below:',
       ],
       bullets: [
-        `Email Studio Support: Write to ${STUDIO_CONTACT_EMAIL} with your order number, email address used at checkout, film title, and a brief description of the issue (screenshots help us diagnose technical playback errors faster).`,
+        `Email Studio Support: Write to ${STUDIO_CONTACT_EMAIL} (or call ${STUDIO_PHONE}) with your order number, email address used at checkout, film title, and a brief description of the issue.`,
         'Request via Paddle Buyer Support: Because Paddle.com acts as our Merchant of Record, you can also submit a refund or billing inquiry directly through the order receipt email sent by Paddle or via Paddle’s buyer support portal.',
       ],
       callout: {
@@ -159,7 +170,7 @@ export const REFUND_DOCUMENT: LegalDocument = {
       heading: '5. Access Following Refund',
       paragraphs: [
         'When a refund is completed, streaming access and download links associated with that specific order reference are deactivated. Please delete any locally cached temporary rental files related to the refunded transaction.',
-        `If you have any questions about an existing charge or refund status, please contact us anytime at ${STUDIO_CONTACT_EMAIL}.`,
+        `If you have any questions about an existing charge or refund status, please contact ${LEGAL_BUSINESS_NAME} (${STUDIO_NAME}) at ${STUDIO_CONTACT_EMAIL}.`,
       ],
     },
   ],
@@ -169,15 +180,15 @@ export const TERMS_DOCUMENT: LegalDocument = {
   route: '/terms',
   kicker: 'Terms of Service',
   title: 'Terms & Conditions',
-  effectiveDate: 'January 1, 2026',
+  effectiveDate: 'September 3, 2026',
   lastUpdated: 'December 28, 2026',
-  intro: `Welcome to ${STUDIO_NAME}. By accessing this website, viewing trailers, or purchasing/renting any digital motion picture or supplementary publication, you agree to be bound by the following Terms & Conditions.`,
+  intro: `Welcome to ${ENTITY_LINE}. By accessing this website, viewing trailers, or purchasing/renting any digital motion picture or supplementary publication, you agree to be bound by the following Terms & Conditions.`,
   sections: [
     {
       id: 'acceptance',
       heading: '1. Acceptance of Terms',
       paragraphs: [
-        `These Terms & Conditions govern your access to and use of the ${STUDIO_NAME} website and digital film storefront. If you do not agree to these terms, please refrain from accessing the service or completing a purchase.`,
+        `These Terms & Conditions govern your access to and use of the ${STUDIO_NAME} website and digital film storefront operated by ${LEGAL_BUSINESS_NAME}. If you do not agree to these terms, please refrain from accessing the service or completing a purchase.`,
         'We may update these Terms periodically to reflect catalog expansions, legal updates, or platform improvements. Continued use after an update constitutes acceptance of the revised Terms.',
       ],
     },
@@ -198,8 +209,8 @@ export const TERMS_DOCUMENT: LegalDocument = {
       id: 'intellectual-property',
       heading: '3. Intellectual Property & Copyright Ownership',
       paragraphs: [
-        `All original motion pictures, trailers, photography, screenplays, scores, sound recordings, artwork, and editorial copy marked as ${STUDIO_NAME} Originals are the exclusive intellectual property of ${STUDIO_NAME} and its creative contributors, protected by international copyright law.`,
-        'All films presented within the Licensed Indie Collection are distributed under signed, direct licensing agreements entered into with the verified copyright holders, independent directors, or authorized production companies. No ownership rights or copyright title transfer to the purchaser.',
+        `All original motion pictures, trailers, photography, screenplays, scores, sound recordings, artwork, and editorial copy marked as ${STUDIO_NAME} are the exclusive intellectual property of ${LEGAL_BUSINESS_NAME} (${STUDIO_NAME}) and its creative contributors, protected by international copyright law.`,
+        'All films presented within the Licensed Indie Collection are distributed under signed, direct licensing agreements entered into with verified copyright holders, independent directors, or authorized production companies. No ownership rights or copyright title transfer to the purchaser.',
       ],
     },
     {
@@ -231,7 +242,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
       id: 'liability',
       heading: '6. Limitation of Liability',
       paragraphs: [
-        `To the fullest extent permitted by applicable law, ${STUDIO_NAME} and its affiliates, licensors, and filmmakers shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of, or inability to access, the website or digital content.`,
+        `To the fullest extent permitted by applicable law, ${LEGAL_BUSINESS_NAME} (${STUDIO_NAME}) and its affiliates, licensors, and filmmakers shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of, or inability to access, the website or digital content.`,
         'Our total cumulative liability arising out of any transaction shall not exceed the amount actually paid by you for the specific digital film order giving rise to the claim.',
       ],
     },
@@ -239,8 +250,8 @@ export const TERMS_DOCUMENT: LegalDocument = {
       id: 'governing-law',
       heading: '7. Governing Law & Contact Details',
       paragraphs: [
-        'These Terms are governed by and construed in accordance with applicable commercial and international copyright laws, without regard to conflict-of-law principles, while preserving any non-waivable statutory consumer protections in your country of residence.',
-        `For licensing inquiries, public screening permissions, copyright notices, or general assistance, please contact ${STUDIO_NAME} at ${STUDIO_CONTACT_EMAIL}.`,
+        'These Terms are governed by the laws of the United Republic of Tanzania and applicable international copyright conventions, while preserving any non-waivable statutory consumer protections in your country of residence.',
+        `Registered Entity: ${LEGAL_BUSINESS_NAME} (BRELA Reg. No. ${REGISTRATION_NUMBER}) · ${STUDIO_ADDRESS} (${STUDIO_PO_BOX}). Email: ${STUDIO_CONTACT_EMAIL} · Phone: ${STUDIO_PHONE}.`,
       ],
     },
   ],

@@ -1,4 +1,5 @@
 import type { FaqItem, PricingTier } from '../types/film';
+import { LEGAL_BUSINESS_NAME, STUDIO_NAME } from './films';
 
 export const PRICING_TIERS: PricingTier[] = [
   {
@@ -74,14 +75,12 @@ export const PRICING_FAQS: FaqItem[] = [
   {
     id: 'subscription',
     question: 'Is this a recurring subscription?',
-    answer:
-      'No. Every rental, purchase, and collector’s bundle on Marlow Pictures is a transparent one-time transaction. You are never enrolled in auto-renewing fees or hidden memberships.',
+    answer: `No. Every rental, purchase, and collector’s bundle on ${STUDIO_NAME} is a transparent one-time transaction. You are never enrolled in auto-renewing fees or hidden memberships.`,
   },
   {
     id: 'payment-security',
     question: 'How are payments and global taxes handled?',
-    answer:
-      'All orders are securely processed by Paddle as our Merchant of Record. Paddle handles encrypted card, PayPal, and Apple Pay transactions, local sales tax or VAT calculation, and compliant invoicing worldwide. Marlow Pictures never stores your raw credit card details.',
+    answer: `All orders for ${STUDIO_NAME} (operated by ${LEGAL_BUSINESS_NAME}) are securely processed by Paddle as our Merchant of Record. Paddle handles encrypted card, PayPal, and Apple Pay transactions, local sales tax or VAT calculation, and compliant invoicing worldwide. We never store your raw credit card details.`,
   },
   {
     id: 'refund-eligibility',

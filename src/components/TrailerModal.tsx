@@ -11,13 +11,12 @@ interface TrailerModalProps {
 export function TrailerModal({ film, onClose, onBuyOrRent }: TrailerModalProps) {
   const [playing, setPlaying] = useState(true);
   const [muted, setMuted] = useState(false);
-  const [progress, setProgress] = useState(14);
+  const [progress, setProgress] = useState(12);
 
   useEffect(() => {
     if (!film) return;
     setPlaying(true);
     setProgress(12);
-
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
@@ -39,156 +38,113 @@ export function TrailerModal({ film, onClose, onBuyOrRent }: TrailerModalProps) 
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#050506]/88 p-4 backdrop-blur-md sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/88 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="trailer-modal-title"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-4xl overflow-hidden rounded-sm border border-[#F2EFE9]/14 bg-[#101013] shadow-2xl"
+        className="w-full max-w-4xl overflow-hidden rounded-[3px] border border-white/14 bg-[#121215]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top bar */}
-        <div className="flex items-center justify-between border-b border-[#F2EFE9]/10 px-5 py-3.5 sm:px-6">
+        <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
           <div className="min-w-0">
             <h2
               id="trailer-modal-title"
-              className="font-display truncate text-xl font-medium text-[#F2EFE9]"
+              className="truncate text-base font-semibold text-[#F4F4F5]"
             >
               {film.title}
             </h2>
-            <p className="text-xs text-[#9A968D]">
-              Official Trailer · {film.trailerDuration} · {film.aspectRatio}
+            <p className="text-xs text-[#9A9AA2]">
+              Trailer · {film.trailerDuration} · {film.aspectRatio}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close trailer modal"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-[#F2EFE9]/15 text-[#F2EFE9]/80 transition-colors hover:border-[#F2EFE9]/35 hover:text-[#F2EFE9]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-white/15 text-[#F4F4F5] hover:border-white/35"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Simulated cinema screen */}
-        <div className="relative aspect-video w-full overflow-hidden bg-[#050506]">
+        <div className="relative aspect-video w-full overflow-hidden bg-black">
           {visualSrc ? (
             <img
               src={visualSrc}
-              alt={`${film.title} trailer preview frame`}
+              alt={`${film.title} preview frame`}
               referrerPolicy="no-referrer"
-              className={`h-full w-full object-cover transition-transform duration-700 ${
-                playing ? 'animate-ken-burns' : ''
-              }`}
+              className={`h-full w-full object-cover ${playing ? 'animate-ken-burns' : ''}`}
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_center,rgba(200,164,93,0.18),#070709_70%)] p-8 text-center">
+            <div className="flex h-full w-full items-center justify-center bg-[#151518] p-8 text-center">
               <div>
-                <p className="text-xs tracking-wide text-[#C8A45D]">
-                  {film.catalogNumber} · Preview Screening
-                </p>
-                <p className="font-display mt-2 text-4xl text-[#F2EFE9] sm:text-5xl">
-                  {film.title}
-                </p>
-                <p className="mt-2 text-sm text-[#9A968D]">
-                  Directed by {film.director}
-                </p>
+                <p className="font-display text-4xl text-[#F4F4F5]">{film.title}</p>
+                <p className="mt-2 text-sm text-[#9A9AA2]">{film.director}</p>
               </div>
             </div>
           )}
 
-          {/* Scrim */}
           <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050506]/90 via-transparent to-[#050506]/30"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/85 to-transparent"
             aria-hidden="true"
           />
 
-          {/* Center play button when paused */}
-          {!playing && (
-            <button
-              type="button"
-              onClick={() => setPlaying(true)}
-              aria-label="Resume trailer preview"
-              className="absolute inset-0 m-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#F2EFE9]/35 bg-[#0A0A0B]/70 text-[#F2EFE9] transition-transform hover:scale-105"
-            >
-              <Play className="ml-0.5 h-6 w-6 fill-current" />
-            </button>
-          )}
-
-          {/* Bottom player controls */}
-          <div className="absolute right-0 bottom-0 left-0 px-5 pb-4 sm:px-6">
-            <div className="mb-3 flex items-center gap-3">
-              <input
-                type="range"
-                min={0}
-                max={100}
-                step={0.5}
-                value={progress}
-                onChange={(e) => setProgress(Number(e.target.value))}
-                aria-label="Trailer timeline scrubber"
-                className="h-1 flex-1 cursor-pointer appearance-none rounded-full bg-[#F2EFE9]/25 accent-[#C8A45D]"
-              />
-            </div>
-            <div className="flex items-center justify-between text-xs text-[#F2EFE9]/85">
-              <div className="flex items-center gap-3">
+          <div className="absolute right-0 bottom-0 left-0 px-5 pb-4">
+            <input
+              type="range"
+              min={0}
+              max={100}
+              step={0.5}
+              value={progress}
+              onChange={(e) => setProgress(Number(e.target.value))}
+              aria-label="Trailer timeline"
+              className="mb-3 h-1 w-full cursor-pointer appearance-none rounded-full bg-white/25 accent-[#E11D74]"
+            />
+            <div className="flex items-center justify-between text-xs text-white/85">
+              <div className="flex items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => setPlaying((p) => !p)}
-                  aria-label={playing ? 'Pause trailer' : 'Play trailer'}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-sm bg-[#F2EFE9]/10 hover:bg-[#F2EFE9]/20"
+                  aria-label={playing ? 'Pause' : 'Play'}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] bg-white/12 hover:bg-white/22"
                 >
-                  {playing ? (
-                    <Pause className="h-3.5 w-3.5" />
-                  ) : (
-                    <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
-                  )}
+                  {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />}
                 </button>
                 <button
                   type="button"
                   onClick={() => setMuted((m) => !m)}
-                  aria-label={muted ? 'Unmute preview' : 'Mute preview'}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-sm bg-[#F2EFE9]/10 hover:bg-[#F2EFE9]/20"
+                  aria-label={muted ? 'Unmute' : 'Mute'}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] bg-white/12 hover:bg-white/22"
                 >
-                  {muted ? (
-                    <VolumeX className="h-3.5 w-3.5" />
-                  ) : (
-                    <Volume2 className="h-3.5 w-3.5" />
-                  )}
+                  {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
                 </button>
-                <span className="tabular-nums text-[#F2EFE9]/75">
-                  Preview Reel · {film.trailerDuration}
-                </span>
+                <span className="tabular-nums">{film.trailerDuration}</span>
               </div>
-              <span className="hidden text-[#9A968D] sm:inline">
-                4K Master Preview (UI Placeholder)
-              </span>
+              <span className="hidden text-white/60 sm:inline">Preview (UI Placeholder)</span>
             </div>
           </div>
         </div>
 
-        {/* Credits & action bar */}
-        <div className="flex flex-col gap-5 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-xl">
-            <p className="text-sm leading-relaxed text-[#F2EFE9]/85">{film.synopsis}</p>
-            <p className="mt-2.5 text-xs text-[#9A968D]">
-              Directed by {film.director} · {film.year} · {film.runtimeMinutes} min ·{' '}
-              {film.genres.join(', ')}
+            <p className="text-sm leading-relaxed text-[#C4C4CC]">{film.synopsis}</p>
+            <p className="mt-1.5 text-xs text-[#9A9AA2]">
+              {film.director} · {film.year} · {film.runtimeMinutes} min
             </p>
           </div>
-          <div className="flex shrink-0 items-center gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onBuyOrRent(film);
-              }}
-              className="rounded-sm bg-[#C8A45D] px-5 py-2.5 text-xs font-semibold tracking-wide text-[#0A0A0B] whitespace-nowrap transition-colors hover:bg-[#D8B773]"
-            >
-              Buy / Rent from ${film.rentalPrice.toFixed(2)}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              onBuyOrRent(film);
+            }}
+            className="btn-brand shrink-0 rounded-[3px] px-5 py-2.5 text-xs font-semibold whitespace-nowrap"
+          >
+            Buy / Rent from ${film.rentalPrice.toFixed(2)}
+          </button>
         </div>
       </div>
     </div>

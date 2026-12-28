@@ -1,0 +1,206 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.uid is string;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidStudioProfile(data) {
+      return data.keys().hasAll(['ownerId', 'studioName', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'studioName', 'displayName', 'email', 'photoUrl', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.studioName is string && data.studioName.size() >= 1 && data.studioName.size() <= 120
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 500))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWireTransfer(data) {
+      return data.keys().hasAll(['ownerId', 'accountHolder', 'bankName', 'bankCountry', 'accountNumber', 'swiftCode', 'currency', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'accountHolder', 'bankName', 'bankCountry', 'accountNumber', 'swiftCode', 'routingCode', 'branch', 'currency', 'verified', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.accountHolder is string && data.accountHolder.size() >= 2 && data.accountHolder.size() <= 160
+        && data.bankName is string && data.bankName.size() >= 2 && data.bankName.size() <= 160
+        && data.bankCountry is string && data.bankCountry.size() >= 2 && data.bankCountry.size() <= 100
+        && data.accountNumber is string && data.accountNumber.size() >= 4 && data.accountNumber.size() <= 64
+        && data.swiftCode is string && data.swiftCode.size() >= 8 && data.swiftCode.size() <= 11
+        && data.swiftCode.matches('^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$')
+        && (!('routingCode' in data) || (data.routingCode is string && data.routingCode.size() <= 40))
+        && (!('branch' in data) || (data.branch is string && data.branch.size() <= 200))
+        && data.currency in ['USD', 'EUR', 'GBP', 'TZS']
+        && (!('verified' in data) || data.verified is bool)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSyndicationList(arr) {
+      return arr is list && arr.size() <= 10
+        && (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 60));
+    }
+
+    function isValidFilmSubmission(data) {
+      return data.keys().hasAll([
+          'ownerId', 'title', 'director', 'genre', 'language',
+          'year', 'runtimeMinutes', 'synopsis',
+          'rentalPriceUsd', 'buyPriceUsd', 'creatorSharePct',
+          'syndicationPlatforms', 'rightsConfirmed', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'title', 'director', 'cast', 'genre', 'language', 'country',
+          'year', 'runtimeMinutes', 'synopsis',
+          'rentalPriceUsd', 'buyPriceUsd', 'rentalPriceTzs', 'buyPriceTzs', 'creatorSharePct',
+          'posterFileName', 'keyArtFileName', 'masterFileName', 'subtitleFileName', 'trailerUrl',
+          'syndicationPlatforms', 'rightsConfirmed', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.director is string && data.director.size() >= 1 && data.director.size() <= 160
+        && (!('cast' in data) || (data.cast is string && data.cast.size() <= 300))
+        && data.genre is string && data.genre.size() >= 1 && data.genre.size() <= 80
+        && data.language is string && data.language.size() >= 1 && data.language.size() <= 80
+        && (!('country' in data) || (data.country is string && data.country.size() <= 100))
+        && data.year is number && data.year >= 1900 && data.year <= 2035
+        && data.runtimeMinutes is number && data.runtimeMinutes >= 1 && data.runtimeMinutes <= 600
+        && data.synopsis is string && data.synopsis.size() >= 10 && data.synopsis.size() <= 1600
+        && data.rentalPriceUsd is number && data.rentalPriceUsd >= 0.99 && data.rentalPriceUsd <= 99.99
+        && data.buyPriceUsd is number && data.buyPriceUsd >= 1.99 && data.buyPriceUsd <= 199.99
+        && (!('rentalPriceTzs' in data) || (data.rentalPriceTzs is number && data.rentalPriceTzs >= 0 && data.rentalPriceTzs <= 5000000))
+        && (!('buyPriceTzs' in data) || (data.buyPriceTzs is number && data.buyPriceTzs >= 0 && data.buyPriceTzs <= 10000000))
+        && data.creatorSharePct == 70
+        && (!('posterFileName' in data) || (data.posterFileName is string && data.posterFileName.size() <= 200))
+        && (!('keyArtFileName' in data) || (data.keyArtFileName is string && data.keyArtFileName.size() <= 200))
+        && (!('masterFileName' in data) || (data.masterFileName is string && data.masterFileName.size() <= 200))
+        && (!('subtitleFileName' in data) || (data.subtitleFileName is string && data.subtitleFileName.size() <= 200))
+        && (!('trailerUrl' in data) || (data.trailerUrl is string && data.trailerUrl.size() <= 500))
+        && isValidSyndicationList(data.syndicationPlatforms)
+        && data.rightsConfirmed is bool
+        && data.status in ['draft', 'in_review']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPayoutRequest(data) {
+      return data.keys().hasAll(['ownerId', 'reference', 'amountUsd', 'destinationBank', 'accountLast4', 'status', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'reference', 'amountUsd', 'destinationBank', 'accountLast4', 'status', 'createdAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.reference is string && data.reference.size() >= 3 && data.reference.size() <= 40
+        && data.amountUsd is number && data.amountUsd >= 10 && data.amountUsd <= 100000
+        && data.destinationBank is string && data.destinationBank.size() >= 2 && data.destinationBank.size() <= 160
+        && data.accountLast4 is string && data.accountLast4.size() >= 1 && data.accountLast4.size() <= 10
+        && data.status == 'requested'
+        && data.createdAt is timestamp;
+    }
+
+    // Creator studio profiles (strictly private to owner)
+    match /studios/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isVerified()
+        && isOwner(userId)
+        && isValidStudioProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isVerified()
+        && isOwner(userId)
+        && isValidStudioProfile(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['studioName', 'displayName', 'photoUrl', 'updatedAt']);
+      allow delete: if false;
+
+      // Isolated private wire transfer details
+      match /private/wireTransfer {
+        allow get: if isValidId(userId) && isOwner(userId);
+        allow list: if false;
+        allow create: if isValidId(userId)
+          && isVerified()
+          && isOwner(userId)
+          && isValidWireTransfer(incoming())
+          && (!('verified' in incoming()) || incoming().verified == false)
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isVerified()
+          && isOwner(userId)
+          && isValidWireTransfer(incoming())
+          && incoming().ownerId == existing().ownerId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'accountHolder', 'bankName', 'bankCountry', 'accountNumber',
+            'swiftCode', 'routingCode', 'branch', 'currency', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isOwner(userId);
+      }
+    }
+
+    // Filmmaker movie submissions
+    match /submissions/{submissionId} {
+      allow get: if isValidId(submissionId) && isSignedIn() && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isValidId(submissionId)
+        && isVerified()
+        && isValidFilmSubmission(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(submissionId)
+        && isVerified()
+        && existing().ownerId == request.auth.uid
+        && existing().status != 'published'
+        && isValidFilmSubmission(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'director', 'cast', 'genre', 'language', 'country',
+          'year', 'runtimeMinutes', 'synopsis',
+          'rentalPriceUsd', 'buyPriceUsd', 'rentalPriceTzs', 'buyPriceTzs',
+          'posterFileName', 'keyArtFileName', 'masterFileName', 'subtitleFileName', 'trailerUrl',
+          'syndicationPlatforms', 'rightsConfirmed', 'status', 'updatedAt'
+        ]);
+      allow delete: if isValidId(submissionId) && isVerified() && existing().ownerId == request.auth.uid && existing().status == 'draft';
+    }
+
+    // Creator payout requests (owner read/create; immutable after creation)
+    match /payoutRequests/{requestId} {
+      allow get: if isValidId(requestId) && isSignedIn() && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isValidId(requestId)
+        && isVerified()
+        && isValidPayoutRequest(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}
