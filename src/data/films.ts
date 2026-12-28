@@ -1,0 +1,286 @@
+import type { Film } from '../types/film';
+
+export const STUDIO_CONTACT_EMAIL = 'support@yourcompany.com';
+export const STUDIO_NAME = 'Marlow Pictures';
+
+export const FLAGSHIP_FILM_ID = 'the-glass-salt';
+
+export const ORIGINAL_FILMS: Film[] = [
+  {
+    id: 'the-glass-salt',
+    catalogNumber: 'MP-014',
+    title: 'The Glass Salt',
+    director: 'Henrik Lindholm',
+    year: 2026,
+    runtimeMinutes: 118,
+    genres: ['Drama', 'Mystery'],
+    country: 'Norway / UK',
+    language: 'English',
+    aspectRatio: '2.39:1',
+    licenseType: 'original',
+    licenseNote: 'Marlow Pictures Original Production',
+    rentalPrice: 2.99,
+    buyPrice: 7.99,
+    bundlePrice: 14.99,
+    synopsis:
+      'When a marine archivist returns to her estranged father’s decommissioned lighthouse along the Lofoten coast, three decades of weather logs begin to reveal a quiet disappearance no one on the island will name.',
+    directorNote:
+      'Shot on 35mm over six consecutive twilight weeks without artificial horizon fill, treating coastal fog as a living room between memory and fact.',
+    posterUrl: '/src/assets/images/poster_glass_salt_1798495585118.jpg',
+    heroUrl: '/src/assets/images/hero_glass_salt_1798495585104.jpg',
+    trailerDuration: '2:18',
+    cast: ['Ingrid Solberg', 'Thomas Brennan', 'Maren Halvorsen'],
+    festivalSelection: 'Official Selection · Rotterdam 2026',
+    isFlagship: true,
+  },
+  {
+    id: 'harbor-of-ash',
+    catalogNumber: 'MP-013',
+    title: 'Harbor of Ash',
+    director: 'Claire Moreau',
+    year: 2025,
+    runtimeMinutes: 104,
+    genres: ['Neo-Noir', 'Thriller'],
+    country: 'Belgium / France',
+    language: 'French / English',
+    aspectRatio: '1.85:1',
+    licenseType: 'original',
+    licenseNote: 'Marlow Pictures Original Production',
+    rentalPrice: 2.99,
+    buyPrice: 7.99,
+    bundlePrice: 14.99,
+    synopsis:
+      'Over a single rain-drenched night at the Antwerp docks, a maritime insurance investigator traces a missing cargo manifest that leads straight back to his own brother’s freight syndicate.',
+    directorNote:
+      'Built around real sodium-vapor reflections and minimal dialogue, letting silence and shipping horn rhythms carry the moral weight.',
+    posterUrl: '/src/assets/images/poster_harbor_ash_1798495585377.jpg',
+    trailerDuration: '1:56',
+    cast: ['Lucas Vermeulen', 'Nadia Benali', 'Jean-Marc Delacroix'],
+    festivalSelection: 'Critics’ Week · Locarno 2025',
+  },
+  {
+    id: 'low-tide-in-palermo',
+    catalogNumber: 'MP-012',
+    title: 'Low Tide in Palermo',
+    director: 'Matteo Conti',
+    year: 2025,
+    runtimeMinutes: 112,
+    genres: ['Romantic Drama'],
+    country: 'Italy',
+    language: 'Italian',
+    aspectRatio: '1.66:1',
+    licenseType: 'original',
+    licenseNote: 'Marlow Pictures Original Production',
+    rentalPrice: 2.99,
+    buyPrice: 7.99,
+    bundlePrice: 14.99,
+    synopsis:
+      'Two former conservatory classmates meet unexpectedly during the closing week of a coastal restoration project in Sicily, testing whether ten years of silence can soften an unfinished departure.',
+    directorNote:
+      'Filmed during late September golden hour with a single prime lens, framing architecture as the quiet witness to human hesitation.',
+    posterUrl: '/src/assets/images/poster_palermo_tide_1798495585586.jpg',
+    trailerDuration: '2:04',
+    cast: ['Elena Ferretti', 'Lorenzo Gallo', 'Chiara Rinaldi'],
+    festivalSelection: 'Venice Days Selection 2025',
+  },
+  {
+    id: 'after-the-kiln',
+    catalogNumber: 'MP-011',
+    title: 'After the Kiln',
+    director: 'Mei-Ling Zhou',
+    year: 2025,
+    runtimeMinutes: 96,
+    genres: ['Documentary'],
+    country: 'Taiwan / Japan',
+    language: 'Mandarin / Japanese',
+    aspectRatio: '1.78:1',
+    licenseType: 'original',
+    licenseNote: 'Marlow Pictures Original Production',
+    rentalPrice: 2.99,
+    buyPrice: 5.99,
+    bundlePrice: 12.99,
+    synopsis:
+      'An intimate portrait of a third-generation stoneware potter preparing one final firing of a century-old wood kiln in the mountains outside Hualien before turning over the keys.',
+    directorNote:
+      'Recorded with ambient contact microphones inside the clay wheel and drying shed so every breath of the workshop stays unhurried.',
+    posterUrl: '/src/assets/images/poster_after_kiln_1798495586405.jpg',
+    trailerDuration: '1:49',
+    cast: ['Master Chen Wu-Lin', 'Sora Takahashi'],
+    festivalSelection: 'Best Cinematography · IDFA 2025',
+  },
+  {
+    id: 'sunday-static',
+    catalogNumber: 'MP-010',
+    title: 'Sunday Static',
+    director: 'David Okafor',
+    year: 2024,
+    runtimeMinutes: 101,
+    genres: ['Coming-of-Age', 'Drama'],
+    country: 'United Kingdom',
+    language: 'English',
+    aspectRatio: '1.37:1',
+    licenseType: 'original',
+    licenseNote: 'Marlow Pictures Original Production',
+    rentalPrice: 2.99,
+    buyPrice: 7.99,
+    bundlePrice: 14.99,
+    synopsis:
+      'During the final summer weekend before university applications arrive, two neighborhood friends drive a borrowed estate car across the hills searching for an unlicensed late-night radio transmitter.',
+    directorNote:
+      'Captured on hand-loaded 16mm stock with an original analog synth and tape-loop score recorded in a South London basement.',
+    posterUrl: '/src/assets/images/poster_sunday_static_1798495586733.jpg',
+    trailerDuration: '2:11',
+    cast: ['Tunde Adeyemi', 'Hannah Gallagher', 'Callum Reid'],
+    festivalSelection: 'BFI London Official Selection 2024',
+  },
+  {
+    id: 'winter-meridian',
+    catalogNumber: 'MP-009',
+    title: 'Winter Meridian',
+    director: 'Sofia Alvarez',
+    year: 2025,
+    runtimeMinutes: 127,
+    genres: ['Sci-Fi Drama'],
+    country: 'Chile / Spain',
+    language: 'Spanish / English',
+    aspectRatio: '2.39:1',
+    licenseType: 'original',
+    licenseNote: 'Marlow Pictures Original Production',
+    rentalPrice: 2.99,
+    buyPrice: 9.99,
+    bundlePrice: 14.99,
+    synopsis:
+      'Two atmospheric researchers stationed above the Atacama plateau begin receiving recurring acoustic echoes inside a radio telescope array—forcing a choice between reporting the anomaly and guarding their quiet isolation.',
+    directorNote:
+      'Grounded speculative cinema filmed at 4,200 meters altitude, focusing on grief, patience, and the fragile geometry of distance.',
+    artworkVariant: 'winter_meridian',
+    trailerDuration: '2:26',
+    cast: ['Valentina Rojas', 'Daniel Navarro', 'Martin Kowalski'],
+    festivalSelection: 'Jury Prize · San Sebastián 2025',
+  },
+];
+
+export const LICENSED_FILMS: Film[] = [
+  {
+    id: 'paper-orchards',
+    catalogNumber: 'ML-021',
+    title: 'Paper Orchards',
+    director: 'Kenji Takahashi',
+    year: 2024,
+    runtimeMinutes: 109,
+    genres: ['Family Drama'],
+    country: 'Japan',
+    language: 'Japanese',
+    aspectRatio: '1.85:1',
+    licenseType: 'licensed',
+    licenseNote: 'Direct Worldwide Digital License · Takahashi Film Works',
+    rentalPrice: 2.99,
+    buyPrice: 7.99,
+    bundlePrice: 14.99,
+    synopsis:
+      'After selling the family print shop in Kanazawa, two estranged sisters spend a winter sorting decades of unmailed woodblock proofs left inside an old pear orchard shed.',
+    directorNote:
+      'Licensed directly from the filmmaker under a transparent revenue-sharing distribution agreement.',
+    artworkVariant: 'paper_orchards',
+    trailerDuration: '2:02',
+    cast: ['Haruka Sato', 'Yui Nakamura'],
+  },
+  {
+    id: 'the-ferrymans-daughter',
+    catalogNumber: 'ML-019',
+    title: 'The Ferryman’s Daughter',
+    director: 'Nora Brennan',
+    year: 2025,
+    runtimeMinutes: 98,
+    genres: ['Mystery', 'Drama'],
+    country: 'Ireland',
+    language: 'English / Irish',
+    aspectRatio: '1.66:1',
+    licenseType: 'licensed',
+    licenseNote: 'Direct Worldwide Digital License · Connemara Pictures',
+    rentalPrice: 2.99,
+    buyPrice: 7.99,
+    bundlePrice: 14.99,
+    synopsis:
+      'When winter gales isolate a small Aran island harbor for five days, a young ferry mechanic discovers that the last crossing manifest carried one extra passenger.',
+    directorNote:
+      'Direct creator distribution with full director-approved 4K restoration and English/Gaeilge subtitles.',
+    artworkVariant: 'ferrymans_daughter',
+    trailerDuration: '1:54',
+    cast: ['Saoirse Byrne', 'Cormac Doyle'],
+  },
+  {
+    id: 'salt-and-tungsten',
+    catalogNumber: 'ML-017',
+    title: 'Salt & Tungsten',
+    director: 'Tomasz Zielinski',
+    year: 2024,
+    runtimeMinutes: 115,
+    genres: ['Historical Drama'],
+    country: 'Poland',
+    language: 'Polish',
+    aspectRatio: '2.39:1',
+    licenseType: 'licensed',
+    licenseNote: 'Direct Exclusive Digital License · Vistula Collective',
+    rentalPrice: 2.99,
+    buyPrice: 7.99,
+    bundlePrice: 14.99,
+    synopsis:
+      'In late-1980s Gdańsk, a theatrical lighting technician smuggles an unscreened student reel past municipal censors inside hollowed stage lanterns.',
+    directorNote:
+      'Restored from original Super 35mm negatives and licensed worldwide through the Vistula Collective.',
+    artworkVariant: 'salt_tungsten',
+    trailerDuration: '2:14',
+    cast: ['Marek Nowak', 'Anna Wisniewska'],
+  },
+  {
+    id: 'blue-hour-transit',
+    catalogNumber: 'ML-015',
+    title: 'Blue Hour Transit',
+    director: 'Camille Laurent',
+    year: 2025,
+    runtimeMinutes: 94,
+    genres: ['Anthology', 'Romance'],
+    country: 'France',
+    language: 'French',
+    aspectRatio: '1.85:1',
+    licenseType: 'licensed',
+    licenseNote: 'Direct Worldwide Digital License · Atelier Laurent',
+    rentalPrice: 2.99,
+    buyPrice: 7.99,
+    bundlePrice: 14.99,
+    synopsis:
+      'Three intersecting nocturnal encounters aboard the final commuter tram through Marseille between 4:10 and 5:25 AM.',
+    directorNote:
+      'Available exclusively in lossless digital transfer with optional French and English closed captions.',
+    artworkVariant: 'blue_hour_transit',
+    trailerDuration: '1:43',
+    cast: ['Léa Marchand', 'Hugo Perrin', 'Salma Haddad'],
+  },
+];
+
+export const ALL_FILMS: Film[] = [...ORIGINAL_FILMS, ...LICENSED_FILMS];
+
+export const FLAGSHIP_FILM: Film =
+  ORIGINAL_FILMS.find((f) => f.id === FLAGSHIP_FILM_ID) ?? ORIGINAL_FILMS[0];
+
+export const STUDIO_PILLARS = [
+  {
+    index: '01',
+    title: 'Original Productions',
+    description:
+      'Every Marlow Pictures original is developed, financed, and mastered in-house, retaining full copyright integrity from first script draft to final digital release.',
+  },
+  {
+    index: '02',
+    title: 'Directly Licensed Cinema',
+    description:
+      'Titles in our Licensed Indie Collection are acquired under signed, direct agreements with independent directors and production houses—never scraped or resold without authorization.',
+  },
+  {
+    index: '03',
+    title: 'Archival Digital Masters',
+    description:
+      'Films are delivered in calibrated 4K SDR/HDR streams with clean stereo and 5.1 mixes, multilingual subtitles, and DRM-free personal backup downloads on owned titles.',
+  },
+];

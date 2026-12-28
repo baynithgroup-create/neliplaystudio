@@ -1,0 +1,6 @@
+{
+  "name": "Marlow Pictures",
+  "description": "Independent film production and direct digital distribution studio selling original cinema and directly licensed indie films worldwide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
